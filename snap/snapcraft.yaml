@@ -1,0 +1,66 @@
+name: amberburrow
+base: core24
+version: '0.1.1'
+title: Amberburrow
+summary: Digging arcade - amber, boulders, floods and fire creatures
+description: |
+  You are a mole with a lamp. Dig your own tunnels, collect all the amber
+  and get back to the lift.
+
+  - Break into underground lakes: the water runs down your tunnels and
+    puts out the fire creatures
+  - Drop boulders on your pursuers, or push them aside
+  - A lamp flash turns creatures to glass - then smash them
+  - Endless depths in five kinds of rock, and a new Daily dive every day
+  - English, Ukrainian, Polish, German, French, Spanish
+
+  Controls: arrows or WASD, Space for the lamp flash, Esc for pause, F11 fullscreen.
+grade: stable
+confinement: strict
+license: Proprietary
+icon: snap/local/amberburrow.png
+platforms:
+  amd64:
+
+apps:
+  amberburrow:
+    command: bin/launch
+    extensions: [gnome]
+    desktop: meta/gui/amberburrow.desktop
+    plugs: [audio-playback, opengl, x11, wayland]
+    environment:
+      LD_LIBRARY_PATH: $LD_LIBRARY_PATH:$SNAP/usr/lib/x86_64-linux-gnu/pulseaudio
+
+parts:
+  game:
+    plugin: dump
+    source: .
+    organize:
+      dist/amberburrow: bin/amberburrow
+      snap/local/launch: bin/launch
+      snap/local/asound.conf: etc/asound.conf
+      snap/local/amberburrow.desktop: meta/gui/amberburrow.desktop
+      snap/local/amberburrow.png: meta/gui/icon.png
+      dist/licenses: share/licenses
+    stage-packages: [libasound2t64, libasound2-plugins, libpulse0]
+    prime:
+      - bin
+      - etc/asound.conf
+      - meta/gui
+      - share/licenses
+      - usr/share/doc/lib*/copyright
+      - usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_pulse.so
+      - usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon*.so
+      - usr/lib/x86_64-linux-gnu/libasound.so*
+      - usr/lib/x86_64-linux-gnu/libpulse.so*
+      - usr/lib/x86_64-linux-gnu/libsndfile.so*
+      - usr/lib/x86_64-linux-gnu/libasyncns.so*
+      - usr/lib/x86_64-linux-gnu/libFLAC.so*
+      - usr/lib/x86_64-linux-gnu/libogg.so*
+      - usr/lib/x86_64-linux-gnu/libopus.so*
+      - usr/lib/x86_64-linux-gnu/libvorbis.so*
+      - usr/lib/x86_64-linux-gnu/libvorbisenc.so*
+      - usr/lib/x86_64-linux-gnu/libmpg123.so*
+      - usr/lib/x86_64-linux-gnu/libmp3lame.so*
+      - usr/lib/x86_64-linux-gnu/libdbus-1.so*
+      - usr/lib/x86_64-linux-gnu/libapparmor.so*
